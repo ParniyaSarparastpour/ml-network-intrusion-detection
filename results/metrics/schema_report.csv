@@ -1,0 +1,4 @@
+,Dataset,Same Column Names,Same Data Types,Schema Match
+0,Botnet,True,True,True
+1,DDoS1,True,False,False
+2,DDoS2,True,False,False

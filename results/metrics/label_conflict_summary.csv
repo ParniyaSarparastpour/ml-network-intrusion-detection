@@ -1,0 +1,4 @@
+,SourceDataset,Label,Count
+0,Botnet,Benign,127
+1,Botnet,Bot,129
+2,DDoS1,Benign,3

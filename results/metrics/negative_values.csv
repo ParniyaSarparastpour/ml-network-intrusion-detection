@@ -1,0 +1,5 @@
+,Dataset,Feature,Negative Count,Percentage
+0,Botnet,Init Fwd Win Bytes,164578,21.3298
+1,Botnet,Init Bwd Win Bytes,254387,32.9693
+2,DDoS1,Init Fwd Win Bytes,128501,13.4578
+3,DDoS1,Init Bwd Win Bytes,457239,47.8862

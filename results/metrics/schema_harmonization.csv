@@ -1,0 +1,4 @@
+,Dataset,Numeric Columns,Other Columns,Target Numeric Type,Other Column Names
+0,Botnet,77,1,float64,Label
+1,DDoS1,77,1,float64,Label
+2,DDoS2,77,1,float64,Label

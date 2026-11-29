@@ -34,6 +34,34 @@ Official dataset sources:
 
 Raw and processed datasets are excluded from version control.
 
+### Dataset Acquisition and Verification
+
+The experiments use three redistributed Parquet files
+from the CSE-CIC-IDS2018 dataset.
+
+All downloaded files were verified using SHA256 checksums.
+
+Detailed source information, acquisition limitations,
+and integrity verification results are documented in
+[Dataset Provenance](docs/dataset_provenance.md).
+
+### Exploratory Data Analysis
+
+The initial exploratory analysis has been completed.
+
+- 2,287,829 selected network flows.
+- 1,726,433 development samples.
+- 561,396 independent holdout samples.
+- 77 numerical input features.
+- 10 constant features in the development dataset.
+- 129 confirmed binary label conflict groups.
+
+The analysis is available in
+[EDA Notebook](notebooks/01_exploratory_data_analysis.ipynb).
+
+Statistical reports and figures are available in
+the `results/` directory.
+
 ## Planned Methodology
 
 1. Exploratory data analysis.
@@ -173,7 +201,7 @@ GitHub: [Amirgz-83](https://github.com/Amirgz-83)
 - [x] Development environment configuration
 - [x] Repository initialization
 - [x] Python dependency installation
-- [ ] Dataset acquisition and exploration
+- [x] Dataset acquisition and exploration
 - [ ] Data preprocessing
 - [ ] Python model implementation
 - [ ] C++ model implementation

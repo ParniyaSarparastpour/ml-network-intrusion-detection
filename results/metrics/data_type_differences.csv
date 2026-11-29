@@ -1,0 +1,22 @@
+,Feature,Botnet,DDoS1,DDoS2,Type Match
+3,Total Backward Packets,int32,int16,int8,False
+5,Bwd Packets Length Total,float,int32,int16,False
+14,Flow Bytes/s,double,double,float,False
+15,Flow Packets/s,double,double,float,False
+18,Flow IAT Max,float,int32,int32,False
+19,Flow IAT Min,float,int32,int32,False
+20,Fwd IAT Total,float,int32,int32,False
+23,Fwd IAT Max,float,int32,int32,False
+24,Fwd IAT Min,float,int32,int32,False
+25,Bwd IAT Total,float,int32,int32,False
+28,Bwd IAT Max,float,int32,int32,False
+29,Bwd IAT Min,float,int32,int32,False
+35,Bwd Header Length,int32,int32,int16,False
+51,Down/Up Ratio,int16,int8,int8,False
+63,Subflow Bwd Packets,int32,int16,int8,False
+64,Subflow Bwd Bytes,int32,int32,int16,False
+67,Fwd Act Data Packets,int16,int32,int32,False
+71,Active Max,float,int32,int32,False
+72,Active Min,float,int32,int32,False
+75,Idle Max,float,int32,int32,False
+76,Idle Min,float,int32,int32,False

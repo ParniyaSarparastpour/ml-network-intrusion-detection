@@ -1,0 +1,5 @@
+,Dataset,Feature,Negative Count,Minus One Count,Other Negative Values
+0,Botnet,Init Fwd Win Bytes,164578,164578,0
+1,Botnet,Init Bwd Win Bytes,254387,254387,0
+2,DDoS1,Init Fwd Win Bytes,128501,128501,0
+3,DDoS1,Init Bwd Win Bytes,457239,457239,0

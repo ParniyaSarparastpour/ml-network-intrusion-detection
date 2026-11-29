@@ -1,0 +1,78 @@
+,Minimum,Maximum,Range,Constant
+Protocol,0.0,17.0,17.0,False
+Flow Duration,1.0,120000000.0,119999999.0,False
+Total Fwd Packets,1.0,280043.0,280042.0,False
+Total Backward Packets,0.0,69241.0,69241.0,False
+Fwd Packets Length Total,0.0,8961376.0,8961376.0,False
+Bwd Packets Length Total,0.0,101000000.0,101000000.0,False
+Fwd Packet Length Max,0.0,1711.0,1711.0,False
+Fwd Packet Length Min,0.0,1460.0,1460.0,False
+Fwd Packet Length Mean,0.0,1460.0,1460.0,False
+Fwd Packet Length Std,0.0,1032.3758544921875,1032.3758544921875,False
+Bwd Packet Length Max,0.0,1460.0,1460.0,False
+Bwd Packet Length Min,0.0,1460.0,1460.0,False
+Bwd Packet Length Mean,0.0,1460.0,1460.0,False
+Bwd Packet Length Std,0.0,1032.3758544921875,1032.3758544921875,False
+Flow Bytes/s,0.0,480000000.0,480000000.0,False
+Flow Packets/s,0.016667174321018,3000000.0,2999999.983332826,False
+Flow IAT Mean,0.5,120000000.0,119999999.5,False
+Flow IAT Std,0.0,84500000.0,84500000.0,False
+Flow IAT Max,1.0,120000000.0,119999999.0,False
+Flow IAT Min,0.0,120000000.0,120000000.0,False
+Fwd IAT Total,0.0,120000000.0,120000000.0,False
+Fwd IAT Mean,0.0,120000000.0,120000000.0,False
+Fwd IAT Std,0.0,84700000.0,84700000.0,False
+Fwd IAT Max,0.0,120000000.0,120000000.0,False
+Fwd IAT Min,0.0,120000000.0,120000000.0,False
+Bwd IAT Total,0.0,120000000.0,120000000.0,False
+Bwd IAT Mean,0.0,120000000.0,120000000.0,False
+Bwd IAT Std,0.0,84800000.0,84800000.0,False
+Bwd IAT Max,0.0,120000000.0,120000000.0,False
+Bwd IAT Min,0.0,120000000.0,120000000.0,False
+Fwd PSH Flags,0.0,1.0,1.0,False
+Bwd PSH Flags,0.0,0.0,0.0,True
+Fwd URG Flags,0.0,0.0,0.0,True
+Bwd URG Flags,0.0,0.0,0.0,True
+Fwd Header Length,0.0,2275036.0,2275036.0,False
+Bwd Header Length,0.0,1384832.0,1384832.0,False
+Fwd Packets/s,0.008333372883498669,3000000.0,2999999.991666627,False
+Bwd Packets/s,0.0,2000000.0,2000000.0,False
+Packet Length Min,0.0,1232.0,1232.0,False
+Packet Length Max,0.0,1711.0,1711.0,False
+Packet Length Mean,0.0,1454.2745361328125,1454.2745361328125,False
+Packet Length Std,0.0,842.931396484375,842.931396484375,False
+Packet Length Variance,0.0,710533.3125,710533.3125,False
+FIN Flag Count,0.0,1.0,1.0,False
+SYN Flag Count,0.0,1.0,1.0,False
+RST Flag Count,0.0,1.0,1.0,False
+PSH Flag Count,0.0,1.0,1.0,False
+ACK Flag Count,0.0,1.0,1.0,False
+URG Flag Count,0.0,1.0,1.0,False
+CWE Flag Count,0.0,0.0,0.0,True
+ECE Flag Count,0.0,1.0,1.0,False
+Down/Up Ratio,0.0,148.0,148.0,False
+Avg Packet Size,0.0,1687.5,1687.5,False
+Avg Fwd Segment Size,0.0,1460.0,1460.0,False
+Avg Bwd Segment Size,0.0,1460.0,1460.0,False
+Fwd Avg Bytes/Bulk,0.0,0.0,0.0,True
+Fwd Avg Packets/Bulk,0.0,0.0,0.0,True
+Fwd Avg Bulk Rate,0.0,0.0,0.0,True
+Bwd Avg Bytes/Bulk,0.0,0.0,0.0,True
+Bwd Avg Packets/Bulk,0.0,0.0,0.0,True
+Bwd Avg Bulk Rate,0.0,0.0,0.0,True
+Subflow Fwd Packets,1.0,280043.0,280042.0,False
+Subflow Fwd Bytes,0.0,8961376.0,8961376.0,False
+Subflow Bwd Packets,0.0,69241.0,69241.0,False
+Subflow Bwd Bytes,0.0,100999675.0,100999675.0,False
+Init Fwd Win Bytes,-1.0,65535.0,65536.0,False
+Init Bwd Win Bytes,-1.0,65535.0,65536.0,False
+Fwd Act Data Packets,0.0,280042.0,280042.0,False
+Fwd Seg Size Min,0.0,44.0,44.0,False
+Active Mean,0.0,111000000.0,111000000.0,False
+Active Std,0.0,74900000.0,74900000.0,False
+Active Max,0.0,111000000.0,111000000.0,False
+Active Min,0.0,111000000.0,111000000.0,False
+Idle Mean,0.0,120000000.0,120000000.0,False
+Idle Std,0.0,75900000.0,75900000.0,False
+Idle Max,0.0,120000000.0,120000000.0,False
+Idle Min,0.0,120000000.0,120000000.0,False

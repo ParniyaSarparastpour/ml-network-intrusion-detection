@@ -1,0 +1,5 @@
+,Dataset,Label,Count,Percentage
+0,Botnet,Benign,627052,81.27
+1,Botnet,Bot,144535,18.73
+2,DDoS1,DDoS attacks-LOIC-HTTP,575364,60.26
+3,DDoS1,Benign,379482,39.74

@@ -49,3 +49,54 @@ Establish a reproducible development environment and a collaborative repository 
 - Validate C++ compilation and execution.
 - Verify the Jupyter Notebook environment.
 - Acquire and inspect the CSE-CIC-IDS2018 dataset.
+
+## Phase 02 — Dataset Acquisition and Exploratory Data Analysis
+
+### Completed Tasks
+
+- Resolved dataset acquisition limitations.
+- Acquired three Parquet dataset files.
+- Verified all three SHA256 checksums.
+- Established development and independent holdout datasets.
+- Investigated schema and numerical data type inconsistencies.
+- Analyzed original and binary class distributions.
+- Conducted comprehensive development dataset quality checks.
+- Identified constant features and potential sentinel values.
+- Detected cross-file redundancy and conflicting labels.
+- Verified duplicate feature vectors through direct numerical comparison.
+- Generated 13 statistical reports and two scientific figures.
+
+### Key Findings
+
+- Development dataset: 1,726,433 samples.
+- Independent holdout dataset: 561,396 samples.
+- Numerical features: 77.
+- Data type inconsistencies: 21 columns.
+- Missing values: 0.
+- Infinite values: 0.
+- Constant features: 10.
+- Confirmed duplicate feature groups: 1,664.
+- Confirmed repeated feature rows: 1,665.
+- Confirmed cross-file feature groups: 1,538.
+- Confirmed binary label conflict groups: 129.
+- Conflicting records: 259.
+
+### Technical Decisions
+
+- Preserve original dataset files.
+- Use float64 and double for the primary language comparison.
+- Preserve potential sentinel values during initial preprocessing.
+- Quarantine conflicting records for separate robustness evaluation.
+- Prevent exact duplicate feature vectors from crossing internal experimental partitions.
+- Fit feature selection and scaling parameters exclusively on training data.
+- Reserve DDoS2 for independent evaluation.
+
+### Next Steps
+
+- Implement reproducible data preprocessing.
+- Resolve duplicate records and label conflicts.
+- Create training, validation, and internal test partitions.
+- Encode categorical features.
+- Standardize numerical features.
+- Prepare equivalent input data for Python and C++.
+- Implement Logistic Regression from scratch.
