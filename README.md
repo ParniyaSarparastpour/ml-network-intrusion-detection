@@ -1,2 +1,202 @@
-# ml-network-intrusion-detection
-A comparative study of Python and C++ implementations for machine learning-based network intrusion detection on the CSE-CIC-IDS2018 dataset.
+# ML-Based Network Attack Detection: A Comparative Implementation
+
+![Python](https://img.shields.io/badge/Python-3.14-blue)
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+
+## Project Overview
+
+This academic project investigates machine learning-based network intrusion detection through a comparative implementation of Python and C++ using the CSE-CIC-IDS2018 dataset.
+
+The primary objective is to examine the trade-offs between computational performance, predictive accuracy, memory consumption, implementation robustness, and development productivity.
+
+Both implementations will use an equivalent Logistic Regression algorithm under controlled experimental conditions to support a fair and reproducible comparison.
+
+## Research Questions
+
+- **RQ1:** Can independent Python and C++ implementations produce numerically equivalent predictions?
+- **RQ2:** How do the implementations differ in execution time, memory consumption, and inference throughput?
+- **RQ3:** How effectively does the model detect different categories of network attacks?
+- **RQ4:** How well does the model generalize to previously unseen network traffic?
+- **RQ5:** What trade-offs exist between computational efficiency and development productivity?
+
+## Dataset
+
+The project uses the CSE-CIC-IDS2018 network intrusion detection dataset, developed through a collaboration between the Communications Security Establishment (CSE) and the Canadian Institute for Cybersecurity (CIC).
+
+The initial experiments will focus on benign network traffic, DDoS attacks, and botnet activity.
+
+Official dataset sources:
+
+- https://www.unb.ca/cic/datasets/ids-2018.html
+- https://registry.opendata.aws/cse-cic-ids2018/
+
+Raw and processed datasets are excluded from version control.
+
+## Planned Methodology
+
+1. Exploratory data analysis.
+2. Data cleaning and feature selection.
+3. Leakage-aware dataset splitting and feature standardization.
+4. Logistic Regression implementation from scratch in Python and C++.
+5. Validation against a scikit-learn reference model.
+6. Predictive performance evaluation.
+7. Computational benchmarking and scalability analysis.
+8. Attack-specific evaluation and cross-day generalization.
+9. Random Forest and XGBoost baseline comparisons.
+10. Explainable AI analysis using SHAP.
+11. Implementation robustness testing.
+12. Supplementary network traffic analysis using Wireshark.
+
+## Evaluation Metrics
+
+### Machine Learning Performance
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- PR-AUC
+- Confusion matrix
+- False positive rate
+- False negative rate
+
+### Computational Performance
+
+- Training time
+- Inference time
+- Peak memory consumption
+- Inference throughput
+- Scalability
+
+### Development Productivity
+
+- Development effort
+- Source lines of code
+- Dependency complexity
+- Maintainability
+- Implementation robustness
+
+## Repository Structure
+
+```
+ml-network-intrusion-detection/
+├── .github/workflows/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── python/
+├── cpp/
+│   ├── src/
+│   ├── include/
+│   └── tests/
+├── experiments/
+├── tests/
+├── results/
+│   ├── metrics/
+│   └── figures/
+├── network/
+├── docs/
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+## Technologies
+
+### Python
+
+- Python 3.14
+- NumPy
+- Pandas
+- PyArrow
+- Scikit-learn
+- XGBoost
+- SHAP
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- pytest
+
+### C++
+
+- C++17
+- Microsoft Visual C++ (MSVC)
+- CMake
+- Standard Template Library (STL)
+
+### Development Tools
+
+- Git and GitHub
+- Visual Studio Code
+- Visual Studio
+
+## Experimental Environment
+
+Both implementations will be benchmarked on the same computer:
+
+| Component | Specification |
+|---|---|
+| Operating System | Windows 11 (64-bit) |
+| CPU | Intel Core i3-1005G1 |
+| Physical Cores | 2 |
+| Logical Processors | 4 |
+| RAM | 16 GB |
+| Python | 3.14.8 |
+| C++ Compiler | MSVC 19.51.36260 |
+
+## Contributors
+
+### Parniya Sarparastpour
+
+- Python implementation
+- Data preprocessing
+- Machine learning and statistical analysis
+- Model evaluation
+
+GitHub: [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
+
+###  Amirhossein Goudarzi
+
+- C++ implementation
+- Computational performance analysis
+- Software robustness
+- Network security analysis
+
+GitHub: [Amirgz-83](https://github.com/Amirgz-83)
+
+## Project Status
+
+- [x] Development environment configuration
+- [x] Repository initialization
+- [x] Python dependency installation
+- [ ] Dataset acquisition and exploration
+- [ ] Data preprocessing
+- [ ] Python model implementation
+- [ ] C++ model implementation
+- [ ] Numerical equivalence testing
+- [ ] Performance benchmarking
+- [ ] Security and generalization analysis
+- [ ] Explainable AI analysis
+- [ ] Network traffic analysis
+- [ ] Continuous integration
+- [ ] Final technical report
+
+## Results
+
+Experimental results will be published upon completion of the evaluation process.
+
+No performance claims are made at the current development stage.
+
+## License
+
+The original source code of this project is distributed under the MIT License.
+
+Third-party datasets, libraries, and external resources remain subject to their respective licenses and terms.
+
+## Acknowledgments
+
+We acknowledge the Communications Security Establishment and the Canadian Institute for Cybersecurity for providing the CSE-CIC-IDS2018 dataset.
