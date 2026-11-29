@@ -1,0 +1,13 @@
+Metric,Value
+Accuracy,0.9883879147725516
+Precision,0.9736979871829587
+Recall,0.9991664042383713
+F1,0.9862678052259138
+ROC-AUC,0.998812413343466
+False Positives,2914.0
+False Negatives,90.0
+False Positive Rate,0.019332581437006568
+Training Time,73.74475349998102
+Training Samples,1207247.0
+Validation Samples,258696.0
+Best Epoch,100.0
