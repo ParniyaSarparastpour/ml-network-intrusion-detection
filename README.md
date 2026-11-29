@@ -45,6 +45,28 @@ Detailed source information, acquisition limitations,
 and integrity verification results are documented in
 [Dataset Provenance](docs/dataset_provenance.md).
 
+### Automated Dataset Acquisition
+
+To download missing dataset files or verify existing files,
+run the following command from the project root:
+
+```bash
+python python/download_dataset.py
+```
+
+The script provides:
+
+- Automatic dataset directory creation.
+- SHA256 checksum verification.
+- File size validation.
+- Skipping already verified files.
+- Temporary file handling for incomplete downloads.
+- Error reporting and exit status codes.
+
+Local verification has been successfully tested for all
+three dataset files. Fresh automated downloads have not
+yet been independently tested.
+
 ### Exploratory Data Analysis
 
 The initial exploratory analysis has been completed.
