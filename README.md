@@ -224,7 +224,7 @@ GitHub: [Amirgz-83](https://github.com/Amirgz-83)
 - [x] Repository initialization
 - [x] Python dependency installation
 - [x] Dataset acquisition and exploration
-- [ ] Data preprocessing
+- [x] Data preprocessing
 - [ ] Python model implementation
 - [ ] C++ model implementation
 - [ ] Numerical equivalence testing

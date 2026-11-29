@@ -1,0 +1,4 @@
+Label,Before,After,Removed,Removed (%)
+Benign,1006534,1004869,1665,0.1654
+DDoS attacks-LOIC-HTTP,575364,575364,0,0.0
+Bot,144535,144406,129,0.0893

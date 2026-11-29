@@ -1,0 +1,10 @@
+Split,Label,Count,Percentage
+Train,Benign,703408,58.2655
+Train,DDoS attacks-LOIC-HTTP,402755,33.3614
+Train,Bot,101084,8.3731
+Validation,Benign,150730,58.2653
+Validation,DDoS attacks-LOIC-HTTP,86305,33.3616
+Validation,Bot,21661,8.3731
+Test,Benign,150731,58.2657
+Test,DDoS attacks-LOIC-HTTP,86304,33.3612
+Test,Bot,21661,8.3731

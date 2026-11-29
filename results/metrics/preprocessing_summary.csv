@@ -1,0 +1,16 @@
+Metric,Value
+Original development rows,1726433
+Conflicting rows,259
+Redundant rows,1535
+Clean rows,1724639
+Training rows,1207247
+Validation rows,258696
+Test rows,258696
+Original features,77
+Removed constant features,10
+Numerical features,66
+Encoded protocol features,3
+Final features,69
+Train-validation matches,0
+Train-test matches,0
+Validation-test matches,0
