@@ -222,3 +222,21 @@ The C++ implementation consumed less peak working-set memory in both benchmark c
 - Complete robustness and explainability analyses.
 
 The final test partition and external cross-day holdout remain unused.
+
+
+### Continuous Integration Verification
+
+The first GitHub Actions workflow run associated with commit `8717511` completed successfully.
+
+All four jobs passed:
+
+- Python unit tests on Windows.
+- Python unit tests on Ubuntu.
+- C++ unit tests on Windows.
+- C++ unit tests on Ubuntu.
+
+Total workflow duration: 52 seconds.
+
+The initial workflow reported four Node.js 20 deprecation warnings. These warnings did not affect the successful test results.
+
+The workflow action versions were subsequently updated to support Node.js 24.
