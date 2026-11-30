@@ -181,3 +181,44 @@ of Logistic Regression in Python and C++.
 
 C++17 implementation and controlled
 cross-language benchmarking.
+
+
+## C++ Implementation and Cross-Language Benchmarking
+
+**Contributor:** Amirhossein Goudarzi
+
+### Completed Work
+
+- Implemented binary logistic regression independently in C++17.
+- Implemented stable numerical operations and analytical gradients.
+- Added mini-batch training, L2 regularization, adaptive learning rates, and early stopping.
+- Developed contiguous matrix storage and binary dataset loading.
+- Verified exact data transfer between Python and C++.
+- Trained sample-based and full development models.
+- Evaluated validation metrics, attack-specific recall, and classification thresholds.
+- Implemented model persistence and verified restored predictions.
+- Generated shared training permutations for controlled experiments.
+- Verified numerical equivalence between Python and C++.
+- Completed twenty controlled benchmark runs and ten paired numerical comparisons.
+- Measured training time, prediction time, peak working-set memory, and throughput.
+- Generated statistical reports and comparison figures.
+- Evaluated core source code size and qualitative development considerations.
+- Added invalid-input and corrupted-file tests.
+- Configured CMake and CTest.
+- Successfully executed fourteen C++ unit test executables, four C++ integration test executables, and nineteen Python unit tests locally.
+- Configured a Windows and Linux GitHub Actions workflow.
+
+### Main Findings
+
+Both controlled implementations produced identical predicted classes. The maximum observed probability difference was approximately 6.83e-15.
+
+The C++ implementation consumed less peak working-set memory in both benchmark conditions. Training and prediction performance depended on dataset size and execution variability.
+
+### Remaining Work
+
+- Verify GitHub Actions execution remotely.
+- Complete the remaining machine learning models.
+- Perform final test evaluation and cross-day generalization experiments.
+- Complete robustness and explainability analyses.
+
+The final test partition and external cross-day holdout remain unused.

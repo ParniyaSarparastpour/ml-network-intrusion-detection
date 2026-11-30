@@ -1,0 +1,5 @@
+stage,current_mib,peak_mib
+initial,3.78515625,3.78515625
+loaded,787.03125,787.03125
+trained,787.0546875,796.265625
+predicted,789.03125,796.265625

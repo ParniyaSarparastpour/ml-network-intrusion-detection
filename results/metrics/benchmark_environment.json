@@ -1,0 +1,32 @@
+{
+    "operating_system": "Windows-11-10.0.28000-SP0",
+    "architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "physical_cores": 2,
+    "logical_cores": 4,
+    "total_ram_gib": 19.744972229003906,
+    "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "numpy_version": "2.5.5",
+    "default_threadpools": [
+        {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 4,
+            "prefix": "libscipy_openblas",
+            "version": "0.3.34.237.2",
+            "threading_layer": "pthreads",
+            "architecture": "SkylakeX"
+        }
+    ],
+    "limited_threadpools": [
+        {
+            "user_api": "blas",
+            "internal_api": "openblas",
+            "num_threads": 1,
+            "prefix": "libscipy_openblas",
+            "version": "0.3.34.237.2",
+            "threading_layer": "pthreads",
+            "architecture": "SkylakeX"
+        }
+    ]
+}

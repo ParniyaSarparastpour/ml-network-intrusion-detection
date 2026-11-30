@@ -250,3 +250,124 @@ Third-party datasets, libraries, and external resources remain subject to their 
 ## Acknowledgments
 
 We acknowledge the Communications Security Establishment and the Canadian Institute for Cybersecurity for providing the CSE-CIC-IDS2018 dataset.
+
+
+
+## C++ Implementation
+
+An independent implementation of binary logistic regression using C++17 has been completed.
+
+The implementation includes:
+
+- Numerically stable sigmoid and binary cross-entropy.
+- Analytical gradients and L2 regularization.
+- Mini-batch gradient descent.
+- Adaptive learning rate and early stopping.
+- Contiguous matrix storage.
+- Validated binary dataset loading.
+- Model serialization and inference.
+- Cross-language numerical verification.
+- Performance and memory benchmarking.
+- Automated software testing with CMake and CTest.
+
+## Cross-Language Benchmark
+
+A controlled comparison between the Python and C++ implementations was conducted using identical datasets, initial parameters, hyperparameters, and training permutations.
+
+The experiment included 20 independent training runs and 10 paired numerical comparisons.
+
+### Validation Accuracy
+
+| Dataset | Python | C++ |
+|---|---:|---:|
+| Sample | 98.2200% | 98.2200% |
+| Full | 98.8388% | 98.8388% |
+
+### Full Dataset Performance
+
+| Metric | Python | C++ |
+|---|---:|---:|
+| Mean training time | 84.022 s | 68.561 s |
+| Median training time | 69.296 s | 67.741 s |
+| Mean prediction time | 28.964 ms | 23.494 ms |
+| Mean peak memory | 893.881 MiB | 790.988 MiB |
+| Non-empty core source lines | 146 | 697 |
+
+Both implementations produced identical binary predictions in all controlled comparisons.
+
+The results describe specific implementation trade-offs rather than universal programming language superiority.
+
+### Training Time Comparison
+
+![Training Time](results/figures/benchmark_training_time.png)
+
+### Prediction Time Comparison
+
+![Prediction Time](results/figures/benchmark_prediction_time.png)
+
+### Peak Memory Comparison
+
+![Peak Memory](results/figures/benchmark_peak_memory.png)
+
+### Training Time Variability
+
+![Training Variability](results/figures/benchmark_training_variability.png)
+
+### Core Source Code Size
+
+![Source Code Size](results/figures/benchmark_code_size.png)
+
+## Building the C++ Implementation
+
+Requirements:
+
+- C++17-compatible compiler
+- CMake 3.20 or newer
+
+From the repository root:
+
+```
+cmake -S . -B build
+cmake --build build --config Release
+```
+
+## Software Testing
+
+Run the Python unit tests:
+
+```
+python -m pytest tests -v
+```
+
+Run the C++ unit tests:
+
+```
+ctest --test-dir build -C Release -L unit --output-on-failure
+```
+
+Local verification results:
+
+- Python unit tests: 19 passed.
+- C++ unit test executables: 14 passed.
+- C++ integration test executables: 4 passed.
+
+GitHub Actions is configured for automated testing on Windows and Linux.
+
+[![Continuous Integration](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml)
+
+## Additional Documentation
+
+- [C++ Logistic Regression Implementation](docs/logistic_regression_cpp.md)
+- [Controlled Python and C++ Comparison](docs/python_cpp_comparison.md)
+- [Python Logistic Regression Implementation](docs/logistic_regression_python.md)
+- [Dataset Provenance](docs/dataset_provenance.md)
+- [Data Preprocessing](docs/preprocessing.md)
+- [Development Log](docs/development_log.md)
+
+## Current Research Status
+
+The independent logistic regression implementations, numerical verification, controlled benchmarking, and local software testing have been completed.
+
+Further work includes tree-based machine learning models, explainability, robustness analysis, final test evaluation, and cross-day generalization.
+
+All reported classification results currently describe validation performance.
