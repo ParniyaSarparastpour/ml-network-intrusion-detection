@@ -286,3 +286,20 @@ Feature importance was strongly concentrated among a limited number of processed
 - Final test evaluation.
 
 The final test partition and external cross-day holdout remain unused.
+
+
+## XGBoost Implementation and Evaluation
+
+**Contributor:** Parniya Sarparastpour
+
+- Evaluated eight hyperparameter configurations.
+- Completed six random seed stability experiments.
+- Selected configuration C and trained the full development model.
+- Evaluated classification performance and attack-specific recall.
+- Measured training time, prediction time, and process memory.
+- Analyzed gain-based feature importance.
+- Serialized the model and verified identical restored predictions.
+
+The model achieved approximately 99.9818% validation accuracy with 35 false positives and 12 false negatives.
+
+Independent datasets and the final test partition remain unused.

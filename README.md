@@ -400,3 +400,21 @@ The experimental procedure included individual hyperparameter sensitivity analys
 Detailed experimental methodology and limitations are documented in [Random Forest Documentation](docs/random_forest.md).
 
 These results describe internal validation performance. Independent cross-day generalization and final test evaluation remain pending.
+
+## XGBoost
+
+An XGBoost classifier was trained and evaluated using the same development partitions as Random Forest and logistic regression.
+
+| Metric | Value |
+|---|---:|
+| Validation accuracy | 99.9818% |
+| F1-score | 0.999782 |
+| False positives | 35 |
+| False negatives | 12 |
+| Training time | 25.7501 seconds |
+
+![XGBoost Evaluation](results/figures/xgboost_full_evaluation.png)
+
+Detailed methodology and limitations are available in the [XGBoost Documentation](docs/xgboost.md).
+
+These results describe internal validation performance rather than independent test performance.
