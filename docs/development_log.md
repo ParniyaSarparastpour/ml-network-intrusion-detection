@@ -303,3 +303,19 @@ The final test partition and external cross-day holdout remain unused.
 The model achieved approximately 99.9818% validation accuracy with 35 false positives and 12 false negatives.
 
 Independent datasets and the final test partition remain unused.
+
+
+## Comparative Model Evaluation
+
+**Contributor:** Parniya Sarparastpour
+
+- Trained and verified the reference logistic regression classifier.
+- Compared five model implementations using identical validation data.
+- Evaluated attack-specific detection performance.
+- Compared regularized objectives and gradient norms.
+- Measured prediction throughput and serialized model sizes.
+- Investigated classification threshold trade-offs.
+
+XGBoost achieved the highest internal validation F1-score, while the independent Python logistic regression achieved the highest observed prediction throughput among the Python-based implementations.
+
+Independent evaluation remains pending.

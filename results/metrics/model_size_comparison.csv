@@ -1,0 +1,6 @@
+model,model_size_kib
+Python LR,18.572265625
+C++ LR,1.46484375
+Sklearn LR,1.1044921875
+Random Forest,419.541015625
+XGBoost,288.5224609375
