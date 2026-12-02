@@ -1,0 +1,4 @@
+partition,previous_samples,matching_holdout_rows,matching_percent
+train,1207247,4,0.0007125095298149613
+val,258696,2,0.00035625476490748064
+test,258696,3,0.000534382147361221

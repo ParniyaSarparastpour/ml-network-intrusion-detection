@@ -1,0 +1,33 @@
+dataset,model,threshold,attack,total,detected,missed,recall
+Brute Force - All Valid Rows,Python LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,Python LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Brute Force - All Valid Rows,C++ LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,C++ LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Brute Force - All Valid Rows,Sklearn LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,Sklearn LR,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - All Valid Rows,Random Forest,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,Random Forest,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - All Valid Rows,XGBoost,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,XGBoost,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - All Valid Rows,RF No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,RF No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - All Valid Rows,XGB No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,XGB No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - All Valid Rows,XGB Top 10,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - All Valid Rows,XGB Top 10,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,Python LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,Python LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Brute Force - Non-overlapping,C++ LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,C++ LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Brute Force - Non-overlapping,Sklearn LR,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,Sklearn LR,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,Random Forest,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,Random Forest,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,XGBoost,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,XGBoost,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,RF No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,RF No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,XGB No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,XGB No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Brute Force - Non-overlapping,XGB Top 10,0.5,FTP-BruteForce,53,0,53,0.0
+Brute Force - Non-overlapping,XGB Top 10,0.5,SSH-Bruteforce,94048,0,94048,0.0

@@ -366,3 +366,19 @@ The independent logistic regression implementations demonstrated strong resistan
 Tree-based classifiers retained strong performance under relative timing perturbations despite their sensitivity to independent additive noise.
 
 Independent generalization evaluation remains pending.
+
+## Final Evaluation and Generalization
+
+**Contributor:** Parniya Sarparastpour
+
+- Evaluated eight frozen model implementations on the untouched internal test partition.
+- Completed independent DDoS and Brute Force evaluations.
+- Investigated feature overlap across dataset partitions.
+- Compared attack-specific detection performance.
+- Evaluated previously selected classification thresholds.
+- Verified model and preprocessing integrity.
+- Generated fourteen evaluation reports and four figures.
+
+The experiments demonstrated substantial differences between internal classification performance and independent generalization.
+
+All planned model training and evaluation experiments have been completed.

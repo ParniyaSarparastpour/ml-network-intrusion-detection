@@ -1,0 +1,49 @@
+dataset,model,threshold,attack,total,detected,missed,recall
+Internal Test,Python LR,0.6,Bot,21661,21514,147,0.9932136097133096
+Internal Test,Python LR,0.6,DDoS attacks-LOIC-HTTP,86304,86290,14,0.9998377827215424
+Internal Test,C++ LR,0.6,Bot,21661,21511,150,0.9930751119523568
+Internal Test,C++ LR,0.6,DDoS attacks-LOIC-HTTP,86304,86290,14,0.9998377827215424
+Internal Test,Sklearn LR,0.65,Bot,21661,21467,194,0.9910438114583814
+Internal Test,Sklearn LR,0.65,DDoS attacks-LOIC-HTTP,86304,86302,2,0.9999768261030775
+Internal Test,Random Forest,0.6,Bot,21661,21641,20,0.9990766815936476
+Internal Test,Random Forest,0.6,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387
+Internal Test,XGBoost,0.65,Bot,21661,21644,17,0.9992151793546005
+Internal Test,XGBoost,0.65,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387
+Internal Test,RF No TCP Window,0.5,Bot,21661,21495,166,0.9923364572272748
+Internal Test,RF No TCP Window,0.5,DDoS attacks-LOIC-HTTP,86304,85877,427,0.9950523730070449
+Internal Test,XGB No TCP Window,0.5,Bot,21661,21490,171,0.9921056276256868
+Internal Test,XGB No TCP Window,0.5,DDoS attacks-LOIC-HTTP,86304,85818,486,0.994368743047831
+Internal Test,XGB Top 10,0.5,Bot,21661,21644,17,0.9992151793546005
+Internal Test,XGB Top 10,0.5,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387
+Independent DDoS,Python LR,0.6,DDOS attack-HOIC,198861,0,198861,0.0
+Independent DDoS,Python LR,0.6,DDOS attack-LOIC-UDP,1730,1710,20,0.9884393063583815
+Independent DDoS,C++ LR,0.6,DDOS attack-HOIC,198861,0,198861,0.0
+Independent DDoS,C++ LR,0.6,DDOS attack-LOIC-UDP,1730,1710,20,0.9884393063583815
+Independent DDoS,Sklearn LR,0.65,DDOS attack-HOIC,198861,0,198861,0.0
+Independent DDoS,Sklearn LR,0.65,DDOS attack-LOIC-UDP,1730,1719,11,0.9936416184971099
+Independent DDoS,Random Forest,0.6,DDOS attack-HOIC,198861,0,198861,0.0
+Independent DDoS,Random Forest,0.6,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+Independent DDoS,XGBoost,0.65,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+Independent DDoS,XGBoost,0.65,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+Independent DDoS,RF No TCP Window,0.5,DDOS attack-HOIC,198861,5953,192908,0.029935482573254686
+Independent DDoS,RF No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+Independent DDoS,XGB No TCP Window,0.5,DDOS attack-HOIC,198861,51703,147158,0.2599956753712392
+Independent DDoS,XGB No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+Independent DDoS,XGB Top 10,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+Independent DDoS,XGB Top 10,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+Independent Brute Force,Python LR,0.6,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,Python LR,0.6,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Independent Brute Force,C++ LR,0.6,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,C++ LR,0.6,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05
+Independent Brute Force,Sklearn LR,0.65,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,Sklearn LR,0.65,SSH-Bruteforce,94048,0,94048,0.0
+Independent Brute Force,Random Forest,0.6,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,Random Forest,0.6,SSH-Bruteforce,94048,0,94048,0.0
+Independent Brute Force,XGBoost,0.65,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,XGBoost,0.65,SSH-Bruteforce,94048,0,94048,0.0
+Independent Brute Force,RF No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,RF No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Independent Brute Force,XGB No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,XGB No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0
+Independent Brute Force,XGB Top 10,0.5,FTP-BruteForce,53,0,53,0.0
+Independent Brute Force,XGB Top 10,0.5,SSH-Bruteforce,94048,0,94048,0.0

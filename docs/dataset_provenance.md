@@ -82,3 +82,30 @@ Exact equivalence to the Kaggle distribution has not been established.
 The redistribution license and complete upstream preprocessing history require further verification.
 
 Raw dataset files are excluded from the project repository.
+
+## Additional Independent Evaluation Dataset
+
+The following file was downloaded exclusively for final independent evaluation:
+
+`Bruteforce-Wednesday-14-02-2018_TrafficForML_CICFlowMeter.parquet`
+
+Source:
+
+https://github.com/Sami813/CyberXAI-CSE-IDS2018./releases/tag/dataset-v1
+
+SHA-256:
+
+`c4aab044ce25349b6adbbccb25b8413fd327f68fff7822a6654490e8b1c99f30`
+
+Dataset properties:
+
+- Rows: 619346
+- Columns: 78
+- Benign: 525245
+- SSH-Bruteforce: 94048
+- FTP-BruteForce: 53
+- Missing values: 0
+
+The dataset was not used for model training, feature selection, preprocessing fitting, or threshold optimization.
+
+The file originates from a third-party redistribution of CSE-CIC-IDS2018. Its equivalence to the original dataset has not been independently established.

@@ -1,0 +1,33 @@
+dataset,model,threshold,attack,total,detected,missed,recall
+DDoS2 - All Valid Rows,Python LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - All Valid Rows,Python LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625
+DDoS2 - All Valid Rows,C++ LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - All Valid Rows,C++ LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625
+DDoS2 - All Valid Rows,Sklearn LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - All Valid Rows,Sklearn LR,0.5,DDOS attack-LOIC-UDP,1730,1719,11,0.9936416184971099
+DDoS2 - All Valid Rows,Random Forest,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - All Valid Rows,Random Forest,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - All Valid Rows,XGBoost,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+DDoS2 - All Valid Rows,XGBoost,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - All Valid Rows,RF No TCP Window,0.5,DDOS attack-HOIC,198861,5953,192908,0.029935482573254686
+DDoS2 - All Valid Rows,RF No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - All Valid Rows,XGB No TCP Window,0.5,DDOS attack-HOIC,198861,51703,147158,0.2599956753712392
+DDoS2 - All Valid Rows,XGB No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - All Valid Rows,XGB Top 10,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+DDoS2 - All Valid Rows,XGB Top 10,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - Non-overlapping,Python LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - Non-overlapping,Python LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625
+DDoS2 - Non-overlapping,C++ LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - Non-overlapping,C++ LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625
+DDoS2 - Non-overlapping,Sklearn LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - Non-overlapping,Sklearn LR,0.5,DDOS attack-LOIC-UDP,1730,1719,11,0.9936416184971099
+DDoS2 - Non-overlapping,Random Forest,0.5,DDOS attack-HOIC,198861,0,198861,0.0
+DDoS2 - Non-overlapping,Random Forest,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - Non-overlapping,XGBoost,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+DDoS2 - Non-overlapping,XGBoost,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - Non-overlapping,RF No TCP Window,0.5,DDOS attack-HOIC,198861,5953,192908,0.029935482573254686
+DDoS2 - Non-overlapping,RF No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - Non-overlapping,XGB No TCP Window,0.5,DDOS attack-HOIC,198861,51703,147158,0.2599956753712392
+DDoS2 - Non-overlapping,XGB No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0
+DDoS2 - Non-overlapping,XGB Top 10,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542
+DDoS2 - Non-overlapping,XGB Top 10,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0

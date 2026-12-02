@@ -1,0 +1,49 @@
+dataset,model,threshold,attack,total,detected,missed,recall,seen_in_training
+Internal Test,Python LR,0.5,Bot,21661,21578,83,0.9961682286136374,True
+Internal Test,Python LR,0.5,DDoS attacks-LOIC-HTTP,86304,86290,14,0.9998377827215424,True
+Internal Test,C++ LR,0.5,Bot,21661,21574,87,0.995983564932367,True
+Internal Test,C++ LR,0.5,DDoS attacks-LOIC-HTTP,86304,86290,14,0.9998377827215424,True
+Internal Test,Sklearn LR,0.5,Bot,21661,21478,183,0.9915516365818753,True
+Internal Test,Sklearn LR,0.5,DDoS attacks-LOIC-HTTP,86304,86302,2,0.9999768261030775,True
+Internal Test,Random Forest,0.5,Bot,21661,21647,14,0.9993536771155533,True
+Internal Test,Random Forest,0.5,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387,True
+Internal Test,XGBoost,0.5,Bot,21661,21649,12,0.9994460089561885,True
+Internal Test,XGBoost,0.5,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387,True
+Internal Test,RF No TCP Window,0.5,Bot,21661,21495,166,0.9923364572272748,True
+Internal Test,RF No TCP Window,0.5,DDoS attacks-LOIC-HTTP,86304,85877,427,0.9950523730070449,True
+Internal Test,XGB No TCP Window,0.5,Bot,21661,21490,171,0.9921056276256868,True
+Internal Test,XGB No TCP Window,0.5,DDoS attacks-LOIC-HTTP,86304,85818,486,0.994368743047831,True
+Internal Test,XGB Top 10,0.5,Bot,21661,21644,17,0.9992151793546005,True
+Internal Test,XGB Top 10,0.5,DDoS attacks-LOIC-HTTP,86304,86303,1,0.9999884130515387,True
+DDoS2 - Non-overlapping,Python LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0,False
+DDoS2 - Non-overlapping,Python LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625,False
+DDoS2 - Non-overlapping,C++ LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0,False
+DDoS2 - Non-overlapping,C++ LR,0.5,DDOS attack-LOIC-UDP,1730,1711,19,0.9890173410404625,False
+DDoS2 - Non-overlapping,Sklearn LR,0.5,DDOS attack-HOIC,198861,0,198861,0.0,False
+DDoS2 - Non-overlapping,Sklearn LR,0.5,DDOS attack-LOIC-UDP,1730,1719,11,0.9936416184971099,False
+DDoS2 - Non-overlapping,Random Forest,0.5,DDOS attack-HOIC,198861,0,198861,0.0,False
+DDoS2 - Non-overlapping,Random Forest,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0,False
+DDoS2 - Non-overlapping,XGBoost,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542,False
+DDoS2 - Non-overlapping,XGBoost,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0,False
+DDoS2 - Non-overlapping,RF No TCP Window,0.5,DDOS attack-HOIC,198861,5953,192908,0.029935482573254686,False
+DDoS2 - Non-overlapping,RF No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0,False
+DDoS2 - Non-overlapping,XGB No TCP Window,0.5,DDOS attack-HOIC,198861,51703,147158,0.2599956753712392,False
+DDoS2 - Non-overlapping,XGB No TCP Window,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0,False
+DDoS2 - Non-overlapping,XGB Top 10,0.5,DDOS attack-HOIC,198861,250,198611,0.0012571595234862542,False
+DDoS2 - Non-overlapping,XGB Top 10,0.5,DDOS attack-LOIC-UDP,1730,1730,0,1.0,False
+Brute Force - Non-overlapping,Python LR,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,Python LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05,False
+Brute Force - Non-overlapping,C++ LR,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,C++ LR,0.5,SSH-Bruteforce,94048,5,94043,5.316434161279347e-05,False
+Brute Force - Non-overlapping,Sklearn LR,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,Sklearn LR,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
+Brute Force - Non-overlapping,Random Forest,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,Random Forest,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
+Brute Force - Non-overlapping,XGBoost,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,XGBoost,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
+Brute Force - Non-overlapping,RF No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,RF No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
+Brute Force - Non-overlapping,XGB No TCP Window,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,XGB No TCP Window,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
+Brute Force - Non-overlapping,XGB Top 10,0.5,FTP-BruteForce,53,0,53,0.0,False
+Brute Force - Non-overlapping,XGB Top 10,0.5,SSH-Bruteforce,94048,0,94048,0.0,False
