@@ -3,287 +3,98 @@
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Status](https://img.shields.io/badge/Experiments-Completed-green)
+[![Continuous Integration](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml)
 
-## Project Overview
+## Overview
 
-This academic project investigates machine learning-based network intrusion detection through a comparative implementation of Python and C++ using the CSE-CIC-IDS2018 dataset.
+An academic machine learning and network security project investigating the computational efficiency, predictive performance, robustness, explainability, and generalization of network intrusion detection models.
 
-The primary objective is to examine the trade-offs between computational performance, predictive accuracy, memory consumption, implementation robustness, and development productivity.
+The project combines independent Logistic Regression implementations in Python and C++ with scikit-learn, Random Forest, and XGBoost classifiers.
 
-Both implementations will use an equivalent Logistic Regression algorithm under controlled experimental conditions to support a fair and reproducible comparison.
+Beyond conventional classification metrics, the study investigates whether strong internal performance translates into reliable detection of previously unseen attack types.
+
+**The central finding is that near-perfect internal classification performance does not guarantee reliable cross-day generalization.**
+
+## Project Highlights
+
+- Independent Logistic Regression implementations in Python and C++17.
+- Analytical and numerical gradient verification.
+- Controlled cross-language benchmarking with identical training permutations.
+- Evaluation of eight trained model implementations and variants.
+- Leakage-aware preprocessing and duplicate management.
+- SHAP and permutation-based model explainability.
+- Feature redundancy analysis and reduced-feature models.
+- Controlled numerical robustness experiments.
+- Independent evaluation on two previously unseen capture days.
+- Automated software testing using pytest, CMake, CTest, and GitHub Actions.
 
 ## Research Questions
 
-- **RQ1:** Can independent Python and C++ implementations produce numerically equivalent predictions?
-- **RQ2:** How do the implementations differ in execution time, memory consumption, and inference throughput?
-- **RQ3:** How effectively does the model detect different categories of network attacks?
-- **RQ4:** How well does the model generalize to previously unseen network traffic?
-- **RQ5:** What trade-offs exist between computational efficiency and development productivity?
+1. Can independent Python and C++ implementations produce numerically equivalent predictions?
+2. How do the implementations differ in computational efficiency and memory consumption?
+3. How do linear and tree-based models compare in attack detection performance?
+4. Can feature reduction preserve predictive performance?
+5. How sensitive are the models to controlled feature perturbations?
+6. Does strong internal performance generalize to unseen attack types?
 
 ## Dataset
 
-The project uses the CSE-CIC-IDS2018 network intrusion detection dataset, developed through a collaboration between the Communications Security Establishment (CSE) and the Canadian Institute for Cybersecurity (CIC).
+The experiments use four redistributed Parquet files derived from CSE-CIC-IDS2018.
 
-The initial experiments will focus on benign network traffic, DDoS attacks, and botnet activity.
+| Capture | Date | Original Rows | Purpose |
+|---|---|---:|---|
+| Botnet | 2018-03-02 | 771,587 | Development |
+| DDoS1 | 2018-02-20 | 954,846 | Development |
+| DDoS2 | 2018-02-21 | 561,396 | Independent evaluation |
+| Brute Force | 2018-02-14 | 619,346 | Independent evaluation |
+| Total | | 2,907,175 | |
 
-Official dataset sources:
+The development data was cleaned and partitioned into training, validation, and internal test sets.
 
-- https://www.unb.ca/cic/datasets/ids-2018.html
-- https://registry.opendata.aws/cse-cic-ids2018/
+| Partition | Samples |
+|---|---:|
+| Training | 1,207,247 |
+| Validation | 258,696 |
+| Internal test | 258,696 |
 
-Raw and processed datasets are excluded from version control.
+Preprocessing included duplicate management, label conflict removal, training-only standardization, constant feature removal, and protocol encoding.
 
-### Dataset Acquisition and Verification
+The resulting baseline models use 69 input features.
 
-The experiments use three redistributed Parquet files
-from the CSE-CIC-IDS2018 dataset.
+Dataset sources:
 
-All downloaded files were verified using SHA256 checksums.
+- [Official CSE-CIC-IDS2018 dataset](https://www.unb.ca/cic/datasets/ids-2018.html)
+- [AWS Open Data Registry](https://registry.opendata.aws/cse-cic-ids2018/)
+- [Redistributed Parquet files](https://github.com/Sami813/CyberXAI-CSE-IDS2018./releases/tag/dataset-v1)
 
-Detailed source information, acquisition limitations,
-and integrity verification results are documented in
-[Dataset Provenance](docs/dataset_provenance.md).
+All four downloaded files were checked using SHA-256 hashes. Raw and processed datasets are excluded from version control.
 
-### Automated Dataset Acquisition
+The equivalence of the redistributed files to the original dataset has not been independently established.
 
-To download missing dataset files or verify existing files,
-run the following command from the project root:
+See [Dataset Provenance](docs/dataset_provenance.md) and [Data Preprocessing](docs/preprocessing.md).
 
-```bash
-python python/download_dataset.py
-```
+## Experimental Methodology
 
-The script provides:
+The experimental pipeline consists of:
 
-- Automatic dataset directory creation.
-- SHA256 checksum verification.
-- File size validation.
-- Skipping already verified files.
-- Temporary file handling for incomplete downloads.
-- Error reporting and exit status codes.
-
-Local verification has been successfully tested for all
-three dataset files. Fresh automated downloads have not
-yet been independently tested.
-
-### Exploratory Data Analysis
-
-The initial exploratory analysis has been completed.
-
-- 2,287,829 selected network flows.
-- 1,726,433 development samples.
-- 561,396 independent holdout samples.
-- 77 numerical input features.
-- 10 constant features in the development dataset.
-- 129 confirmed binary label conflict groups.
-
-The analysis is available in
-[EDA Notebook](notebooks/01_exploratory_data_analysis.ipynb).
-
-Statistical reports and figures are available in
-the `results/` directory.
-
-## Planned Methodology
-
-1. Exploratory data analysis.
-2. Data cleaning and feature selection.
-3. Leakage-aware dataset splitting and feature standardization.
-4. Logistic Regression implementation from scratch in Python and C++.
-5. Validation against a scikit-learn reference model.
-6. Predictive performance evaluation.
-7. Computational benchmarking and scalability analysis.
-8. Attack-specific evaluation and cross-day generalization.
-9. Random Forest and XGBoost baseline comparisons.
-10. Explainable AI analysis using SHAP.
-11. Implementation robustness testing.
-12. Supplementary network traffic analysis using Wireshark.
-
-## Evaluation Metrics
-
-### Machine Learning Performance
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- PR-AUC
-- Confusion matrix
-- False positive rate
-- False negative rate
-
-### Computational Performance
-
-- Training time
-- Inference time
-- Peak memory consumption
-- Inference throughput
-- Scalability
-
-### Development Productivity
-
-- Development effort
-- Source lines of code
-- Dependency complexity
-- Maintainability
-- Implementation robustness
-
-## Repository Structure
-
-```
-ml-network-intrusion-detection/
-├── .github/workflows/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── notebooks/
-├── python/
-├── cpp/
-│   ├── src/
-│   ├── include/
-│   └── tests/
-├── experiments/
-├── tests/
-├── results/
-│   ├── metrics/
-│   └── figures/
-├── network/
-├── docs/
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## Technologies
-
-### Python
-
-- Python 3.14
-- NumPy
-- Pandas
-- PyArrow
-- Scikit-learn
-- XGBoost
-- SHAP
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- pytest
-
-### C++
-
-- C++17
-- Microsoft Visual C++ (MSVC)
-- CMake
-- Standard Template Library (STL)
-
-### Development Tools
-
-- Git and GitHub
-- Visual Studio Code
-- Visual Studio
-
-## Experimental Environment
-
-Both implementations will be benchmarked on the same computer:
-
-| Component | Specification |
-|---|---|
-| Operating System | Windows 11 (64-bit) |
-| CPU | Intel Core i3-1005G1 |
-| Physical Cores | 2 |
-| Logical Processors | 4 |
-| RAM | 16 GB |
-| Python | 3.14.8 |
-| C++ Compiler | MSVC 19.51.36260 |
-
-## Contributors
-
-### Parniya Sarparastpour
-
-- Python implementation
-- Data preprocessing
-- Machine learning and statistical analysis
-- Model evaluation
-
-GitHub: [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
-
-###  Amirhossein Goudarzi
-
-- C++ implementation
-- Computational performance analysis
-- Software robustness
-- Network security analysis
-
-GitHub: [Amirgz-83](https://github.com/Amirgz-83)
-
-## Project Status
-
-- [x] Development environment configuration
-- [x] Repository initialization
-- [x] Python dependency installation
-- [x] Dataset acquisition and exploration
-- [x] Data preprocessing
-- [ ] Python model implementation
-- [ ] C++ model implementation
-- [ ] Numerical equivalence testing
-- [ ] Performance benchmarking
-- [ ] Security and generalization analysis
-- [ ] Explainable AI analysis
-- [ ] Network traffic analysis
-- [ ] Continuous integration
-- [ ] Final technical report
-
-## Results
-
-Experimental results will be published upon completion of the evaluation process.
-
-No performance claims are made at the current development stage.
-
-## License
-
-The original source code of this project is distributed under the MIT License.
-
-Third-party datasets, libraries, and external resources remain subject to their respective licenses and terms.
-
-## Acknowledgments
-
-We acknowledge the Communications Security Establishment and the Canadian Institute for Cybersecurity for providing the CSE-CIC-IDS2018 dataset.
-
-
-
-## C++ Implementation
-
-An independent implementation of binary logistic regression using C++17 has been completed.
-
-The implementation includes:
-
-- Numerically stable sigmoid and binary cross-entropy.
-- Analytical gradients and L2 regularization.
-- Mini-batch gradient descent.
-- Adaptive learning rate and early stopping.
-- Contiguous matrix storage.
-- Validated binary dataset loading.
-- Model serialization and inference.
-- Cross-language numerical verification.
-- Performance and memory benchmarking.
-- Automated software testing with CMake and CTest.
+1. Dataset acquisition and exploratory analysis.
+2. Data cleaning and leakage-aware partitioning.
+3. Training-only preprocessing.
+4. Independent Python and C++ Logistic Regression implementation.
+5. Numerical verification and controlled benchmarking.
+6. Random Forest and XGBoost training.
+7. Model comparison and explainability.
+8. Feature ablation and robustness analysis.
+9. Frozen-model internal and independent evaluation.
 
 ## Cross-Language Benchmark
 
-A controlled comparison between the Python and C++ implementations was conducted using identical datasets, initial parameters, hyperparameters, and training permutations.
+The controlled benchmark used identical data, initialization, hyperparameters, training permutations, and single-threaded numerical computation.
 
-The experiment included 20 independent training runs and 10 paired numerical comparisons.
+Twenty independent training runs and ten paired numerical comparisons were completed across sample and full dataset experiments.
 
-### Validation Accuracy
-
-| Dataset | Python | C++ |
-|---|---:|---:|
-| Sample | 98.2200% | 98.2200% |
-| Full | 98.8388% | 98.8388% |
-
-### Full Dataset Performance
+### Full Dataset Results
 
 | Metric | Python | C++ |
 |---|---:|---:|
@@ -293,128 +104,347 @@ The experiment included 20 independent training runs and 10 paired numerical com
 | Mean peak memory | 893.881 MiB | 790.988 MiB |
 | Non-empty core source lines | 146 | 697 |
 
+The C++ implementation used approximately 11.5% less peak memory. Its median training time was approximately 2.2% lower.
+
 Both implementations produced identical binary predictions in all controlled comparisons.
 
-The results describe specific implementation trade-offs rather than universal programming language superiority.
+Maximum observed numerical differences:
 
-### Training Time Comparison
+- Model parameters: approximately 1.02e-14.
+- Training history: approximately 3.10e-14.
+- Prediction probabilities: approximately 6.83e-15.
 
-![Training Time](results/figures/benchmark_training_time.png)
+![Training Time Comparison](results/figures/benchmark_training_time.png)
 
-### Prediction Time Comparison
+![Peak Memory Comparison](results/figures/benchmark_peak_memory.png)
 
-![Prediction Time](results/figures/benchmark_prediction_time.png)
+These results describe the specific implementations and experimental environment rather than universal programming language superiority. Source code size is treated as an implementation complexity indicator, not a direct measurement of developer productivity.
 
-### Peak Memory Comparison
+[Detailed Benchmark Methodology](docs/python_cpp_comparison.md)
 
-![Peak Memory](results/figures/benchmark_peak_memory.png)
+## Final Internal Test Results
 
-### Training Time Variability
+All eight models were evaluated on 258,696 previously unused internal test observations at a fixed classification threshold of 0.5.
 
-![Training Variability](results/figures/benchmark_training_variability.png)
+| Model | Accuracy (%) | F1-score | False Positives | False Negatives |
+|---|---:|---:|---:|---:|
+| XGBoost | 99.9876 | 0.999852 | 19 | 13 |
+| XGB Top 10 | 99.9842 | 0.999810 | 23 | 18 |
+| Random Forest | 99.9807 | 0.999768 | 35 | 15 |
+| XGB No TCP Window | 99.5806 | 0.994970 | 428 | 657 |
+| RF No TCP Window | 99.5470 | 0.994572 | 579 | 593 |
+| Scikit-learn LR | 99.1248 | 0.989606 | 2,079 | 185 |
+| Python LR | 98.8921 | 0.986889 | 2,769 | 97 |
+| C++ LR | 98.8921 | 0.986889 | 2,765 | 101 |
 
-### Core Source Code Size
+![Internal Test Comparison](results/figures/final_internal_test_comparison.png)
 
-![Source Code Size](results/figures/benchmark_code_size.png)
+The internal test partition originated from the same capture days as the development data. These results do not establish generalization to independent network environments.
 
-## Building the C++ Implementation
+## Independent Generalization
 
-Requirements:
+The trained models and preprocessing parameters were frozen before final evaluation.
 
-- C++17-compatible compiler
-- CMake 3.20 or newer
+Two additional capture days containing unseen attack types were evaluated without model retraining or preprocessing refitting.
 
-From the repository root:
+The primary independent results exclude observations with matching processed feature hashes in the development partitions.
 
+### Final F1 Comparison
+
+| Model | Internal Test | Independent DDoS | Independent Brute Force |
+|---|---:|---:|---:|
+| Python LR | 0.986889 | 0.016913 | 0.000095 |
+| C++ LR | 0.986889 | 0.016913 | 0.000095 |
+| Scikit-learn LR | 0.989606 | 0.016994 | 0 |
+| Random Forest | 0.999768 | 0.017102 | 0 |
+| XGBoost | 0.999852 | 0.019549 | 0 |
+| RF No TCP Window | 0.994572 | 0.073777 | 0 |
+| XGB No TCP Window | 0.994970 | 0.420693 | 0 |
+| XGB Top 10 | 0.999810 | 0.019549 | 0 |
+
+![Final Generalization Comparison](results/figures/final_generalization_comparison.png)
+
+![Attack-Specific Generalization](results/figures/final_attack_generalization.png)
+
+The experiments revealed substantial generalization limitations:
+
+- All models performed strongly on known attack types.
+- Unseen LOIC-UDP attacks were detected with high recall.
+- Detection of unseen HOIC attacks was substantially weaker.
+- Removing initial TCP window features increased XGBoost recall on the independent DDoS dataset from approximately 0.99% to 26.64%.
+- The independent Logistic Regression implementations each detected only five of 94,101 Brute Force attack observations.
+- Previously selected validation thresholds did not resolve independent generalization failures.
+
+These findings emphasize the importance of training data diversity and independent evaluation.
+
+[Detailed Final Evaluation](docs/final_evaluation.md)
+
+## Model Explainability
+
+SHAP and permutation importance were used to investigate the behavior of Random Forest and XGBoost.
+
+The analysis identified dependencies on packet length statistics, TCP window characteristics, packet flags, and timing-related features.
+
+Global feature importance and individual misclassification cases were investigated.
+
+![XGBoost SHAP Summary](results/figures/shap_xgboost_summary.png)
+
+[Explainability Documentation](docs/model_explainability.md)
+
+## Feature Reduction
+
+A reduced XGBoost model was trained using only ten selected input features.
+
+| Metric | Full XGBoost | Reduced XGBoost |
+|---|---:|---:|
+| Features | 69 | 10 |
+| Observed training time | 25.750 s | 7.098 s |
+| Internal test F1 | 0.999852 | 0.999810 |
+| Internal test errors | 32 | 41 |
+
+Feature reduction removed approximately 85.5% of the input features while preserving near-baseline internal classification performance.
+
+However, feature reduction did not resolve generalization to all unseen attack types.
+
+![Feature Ablation](results/figures/feature_ablation_full_comparison.png)
+
+[Feature Ablation Documentation](docs/feature_ablation.md)
+
+## Robustness Analysis
+
+Eight trained model implementations were evaluated under three controlled feature perturbation protocols:
+
+- Additive Gaussian noise.
+- Random feature masking.
+- Relative timing perturbations.
+
+The experiments included 240 perturbed evaluations using three random seeds.
+
+The independent Logistic Regression implementations demonstrated stronger resistance to additive numerical noise and feature masking. Tree-based models retained stronger performance under the tested relative timing perturbations.
+
+![Model Robustness](results/figures/model_robustness_comparison.png)
+
+![Relative Timing Noise](results/figures/robustness_relative_noise.png)
+
+These experiments represent controlled feature perturbations rather than realistic network simulations or formal adversarial robustness guarantees.
+
+[Robustness Documentation](docs/model_robustness.md)
+
+## Repository Structure
+
+```text
+ml-network-intrusion-detection/
+    .github/workflows/    Automated testing
+    cpp/
+        include/          C++ headers
+        src/              C++ implementations
+        tests/            C++ tests
+    python/               Python implementations and utilities
+    notebooks/            Research experiments
+    tests/                Python unit tests
+    data/
+        raw/              Downloaded datasets (ignored)
+        processed/        Processed datasets (ignored)
+    results/
+        metrics/          Experimental reports
+        figures/          Research visualizations
+        models/           Saved trained models
+    docs/                 Technical documentation
+    CMakeLists.txt
+    requirements.txt
+    requirements-ci.txt
+    LICENSE
+    README.md
 ```
-cmake -S . -B build
-cmake --build build --config Release
+
+## Getting Started
+
+The documented experimental environment uses Windows 11, Python 3.14, and MSVC with C++17 support.
+
+### Clone the Repository
+
+```powershell
+git clone https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection.git
+
+cd ml-network-intrusion-detection
 ```
 
-## Software Testing
+### Configure Python
 
-Run the Python unit tests:
+```powershell
+python -m venv .venv
 
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -r requirements.txt
+
+python -m pip check
 ```
+
+### Download and Verify the Datasets
+
+```powershell
+python python/download_dataset.py
+```
+
+The acquisition utility verifies SHA-256 checksums, validates known file sizes, skips verified files, and handles incomplete downloads using temporary files.
+
+### Run the Research Notebooks
+
+```powershell
+python -m notebook
+```
+
+| Notebook | Purpose |
+|---|---|
+| 01_exploratory_data_analysis.ipynb | Dataset exploration |
+| 02_data_preprocessing.ipynb | Cleaning and preprocessing |
+| 03_logistic_regression_from_scratch.ipynb | Python Logistic Regression |
+| 04_random_forest.ipynb | Random Forest experiments |
+| 05_xgboost.ipynb | XGBoost experiments |
+| 06_model_comparison.ipynb | Comparative evaluation |
+| 07_model_explainability.ipynb | SHAP and permutation importance |
+| 08_feature_ablation.ipynb | Feature reduction |
+| 09_model_robustness.ipynb | Robustness experiments |
+| 10_final_evaluation.ipynb | Final independent evaluation |
+
+Run the preprocessing notebook before the model experiments.
+
+The model comparison notebook also requires C++ results. Follow the linked C++ documentation before proceeding with comparative evaluation.
+
+Saved models and published reports are included to support inspection of the completed experiments.
+
+Only load serialized joblib models from trusted sources.
+
+## C++ Build
+
+Use an x64 Visual Studio Developer Command Prompt from the repository root.
+
+```cmd
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+cmake --build build --config Release --parallel 2
+```
+
+See [C++ Logistic Regression Implementation](docs/logistic_regression_cpp.md) for dataset export, training, model persistence, and integration testing.
+
+See [Python and C++ Comparison](docs/python_cpp_comparison.md) for the controlled benchmark procedure.
+
+## Automated Testing
+
+Python:
+
+```powershell
 python -m pytest tests -v
 ```
 
-Run the C++ unit tests:
+C++:
 
-```
+```powershell
 ctest --test-dir build -C Release -L unit --output-on-failure
 ```
 
-Local verification results:
+The local development verification included:
 
-- Python unit tests: 19 passed.
-- C++ unit test executables: 14 passed.
-- C++ integration test executables: 4 passed.
+- 19 successful Python unit tests.
+- 14 successful C++ unit test executables.
+- Four successful C++ integration test executables.
 
-GitHub Actions is configured for automated testing on Windows and Linux.
+GitHub Actions provides automated Python and C++ unit testing on Windows and Ubuntu.
 
-[![Continuous Integration](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/ParniyaSarparastpour/ml-network-intrusion-detection/actions/workflows/ci.yml)
+The performance benchmarks were conducted on Windows.
 
-## Additional Documentation
+## Experimental Environment
 
-- [C++ Logistic Regression Implementation](docs/logistic_regression_cpp.md)
-- [Controlled Python and C++ Comparison](docs/python_cpp_comparison.md)
-- [Python Logistic Regression Implementation](docs/logistic_regression_python.md)
+| Component | Specification |
+|---|---|
+| Operating System | Windows 11, 64-bit |
+| CPU | Intel Core i3-1005G1 |
+| Physical cores | 2 |
+| Logical processors | 4 |
+| OS-reported RAM | 19.74 GiB |
+| Python | 3.14.8 |
+| NumPy | 2.5.5 |
+| Scikit-learn | 1.9.1 |
+| XGBoost | 3.4.1 |
+| SHAP | 0.54.1 |
+| C++ standard | C++17 |
+| C++ compiler | MSVC 19.51.36260 |
+
+Detailed benchmark environment information is available in `results/metrics/benchmark_environment.json`.
+
+## Documentation
+
 - [Dataset Provenance](docs/dataset_provenance.md)
 - [Data Preprocessing](docs/preprocessing.md)
+- [Python Logistic Regression](docs/logistic_regression_python.md)
+- [C++ Logistic Regression](docs/logistic_regression_cpp.md)
+- [Cross-Language Benchmark](docs/python_cpp_comparison.md)
+- [Random Forest](docs/random_forest.md)
+- [XGBoost](docs/xgboost.md)
+- [Model Comparison](docs/model_comparison.md)
+- [Model Explainability](docs/model_explainability.md)
+- [Feature Ablation](docs/feature_ablation.md)
+- [Model Robustness](docs/model_robustness.md)
+- [Final Evaluation](docs/final_evaluation.md)
 - [Development Log](docs/development_log.md)
 
-## Current Research Status
+## Limitations
 
-The independent logistic regression implementations, numerical verification, controlled benchmarking, and local software testing have been completed.
+- Training data contained only two attack types.
+- Independent capture days and attack categories changed simultaneously.
+- All four files originated from the same redistributed benchmark collection.
+- Feature hash comparisons cannot guarantee session-level independence.
+- The independent datasets contained relatively few FTP attack observations.
+- Controlled perturbations may produce unrealistic network feature combinations.
+- Independent C++ classification was evaluated using exported parameters in Python.
+- Computational results depend on hardware, software, and implementation choices.
+- Generalization failures cannot be attributed exclusively to classical overfitting.
 
-Further work includes tree-based machine learning models, explainability, robustness analysis, final test evaluation, and cross-day generalization.
+The evaluated models are research prototypes rather than production-ready intrusion detection systems.
 
-All reported classification results currently describe validation performance.
+## Future Work
 
-## Random Forest
+- Training with more diverse attack families and capture environments.
+- Capture-day-based validation.
+- Independent threshold calibration.
+- Open-set recognition and anomaly detection.
+- Real-world network traffic evaluation.
 
-A Random Forest classifier was developed using scikit-learn.
+## Contributors
 
-The experimental procedure included individual hyperparameter sensitivity analysis, combined configurations, random seed stability experiments, full model training, and model persistence verification.
+### Parniya Sarparastpour
 
-### Full Validation Results
+- Dataset acquisition, exploration, and preprocessing.
+- Independent Python Logistic Regression implementation.
+- Random Forest and XGBoost experiments.
+- Model comparison and explainability.
+- Robustness and independent generalization analysis.
 
-| Metric | Value |
-|---|---:|
-| Accuracy | 99.9745% |
-| Precision | 99.9574% |
-| Recall | 99.9815% |
-| F1-score | 0.999694 |
-| False positives | 46 |
-| False negatives | 20 |
+GitHub: [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
 
-### Feature Importance
+### Amirhossein Goudarzi
 
-![Random Forest Feature Importance](results/figures/random_forest_feature_importance.png)
+- Independent C++ Logistic Regression implementation.
+- Matrix operations and binary dataset handling.
+- Cross-language numerical verification.
+- Computational performance and memory benchmarking.
+- Model serialization, automated testing, and build configuration.
 
-### Confusion Matrix
+GitHub: [Amirgz-83](https://github.com/Amirgz-83)
 
-![Random Forest Confusion Matrix](results/figures/random_forest_full_confusion_matrix.png)
+## License
 
-Detailed experimental methodology and limitations are documented in [Random Forest Documentation](docs/random_forest.md).
+The original source code is distributed under the MIT License.
 
-These results describe internal validation performance. Independent cross-day generalization and final test evaluation remain pending.
+Third-party datasets, libraries, and external resources remain subject to their respective licenses and terms.
 
-## XGBoost
+## Acknowledgments
 
-An XGBoost classifier was trained and evaluated using the same development partitions as Random Forest and logistic regression.
+We acknowledge the Communications Security Establishment and the Canadian Institute for Cybersecurity for providing the CSE-CIC-IDS2018 benchmark dataset.
 
-| Metric | Value |
-|---|---:|
-| Validation accuracy | 99.9818% |
-| F1-score | 0.999782 |
-| False positives | 35 |
-| False negatives | 12 |
-| Training time | 25.7501 seconds |
+## Conclusion
 
-![XGBoost Evaluation](results/figures/xgboost_full_evaluation.png)
+This project demonstrates the trade-offs between implementation complexity, computational efficiency, predictive performance, robustness, and independent generalization.
 
-Detailed methodology and limitations are available in the [XGBoost Documentation](docs/xgboost.md).
-
-These results describe internal validation performance rather than independent test performance.
+Its findings highlight why network intrusion detection systems must be evaluated beyond conventional random dataset partitions before practical reliability can be established.

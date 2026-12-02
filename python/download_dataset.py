@@ -8,12 +8,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DATA_DIR = (
-    PROJECT_ROOT
-    / "data"
-    / "raw"
-    / "csecicids2018"
-)
+DATA_DIR = PROJECT_ROOT / "data" / "raw" / "csecicids2018"
 
 BASE_URL = (
     "https://github.com/Sami813/"
@@ -45,6 +40,14 @@ DATASETS = {
             "19c00a51461ce7fb34f649e8fd7c3ee"
         ),
     },
+
+    "Bruteforce-Wednesday-14-02-2018_TrafficForML_CICFlowMeter.parquet": {
+        "size": 76430026,
+        "sha256": (
+            "c4aab044ce25349b6adbbccb25b8413fd"
+            "327f68fff7822a6654490e8b1c99f30"
+        ),
+    },
 }
 
 
@@ -68,18 +71,17 @@ def verify_file(file_path, expected_size, expected_hash):
     if not file_path.is_file():
         return False
 
-    if file_path.stat().st_size != expected_size:
-        return False
+    if expected_size is not None:
 
-    return (
-        calculate_sha256(file_path) == expected_hash
-    )
+        if file_path.stat().st_size != expected_size:
+            return False
+
+    return calculate_sha256(file_path) == expected_hash
 
 
 def download_file(filename, metadata):
 
     destination = DATA_DIR / filename
-
     temporary_path = DATA_DIR / (filename + ".part")
 
     expected_size = metadata["size"]
@@ -87,13 +89,12 @@ def download_file(filename, metadata):
 
     print("\nFile:", filename)
 
-    if verify_file(
-        destination,
-        expected_size,
-        expected_hash
-    ):
+    if verify_file(destination, expected_size, expected_hash):
+
         print("Status: ALREADY VERIFIED")
+        print("Size:", destination.stat().st_size, "bytes")
         print("Download skipped.")
+
         return True
 
     url = BASE_URL + filename
@@ -124,15 +125,23 @@ def download_file(filename, metadata):
                         break
 
                     output.write(chunk)
-
                     downloaded += len(chunk)
 
-                    percentage = (
-                        downloaded / expected_size * 100
-                    )
+                    if expected_size is not None:
+
+                        percentage = downloaded / expected_size * 100
+
+                        message = f"Progress: {percentage:.2f}%"
+
+                    else:
+
+                        message = (
+                            f"Downloaded: "
+                            f"{downloaded / 1024**2:.2f} MiB"
+                        )
 
                     print(
-                        f"\rProgress: {percentage:.2f}%",
+                        "\r" + message,
                         end="",
                         flush=True
                     )
@@ -144,6 +153,7 @@ def download_file(filename, metadata):
             expected_size,
             expected_hash
         ):
+
             raise ValueError(
                 "Size or SHA256 verification failed."
             )
@@ -151,6 +161,7 @@ def download_file(filename, metadata):
         temporary_path.replace(destination)
 
         print("Status: DOWNLOAD VERIFIED")
+        print("Size:", destination.stat().st_size, "bytes")
 
         return True
 
@@ -166,10 +177,7 @@ def download_file(filename, metadata):
 
 def main():
 
-    DATA_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     print("=" * 60)
     print("CSE-CIC-IDS2018 Dataset Acquisition")
@@ -192,9 +200,11 @@ def main():
     if successful == len(DATASETS):
 
         print("SUCCESS: All dataset files verified.")
+
         return 0
 
     print("FAILED: Some datasets could not be verified.")
+
     return 1
 
 

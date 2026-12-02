@@ -270,3 +270,5 @@ kaggle.json
 # Logs and temporary files
 *.log
 *.tmp
+
+/build_verify/
