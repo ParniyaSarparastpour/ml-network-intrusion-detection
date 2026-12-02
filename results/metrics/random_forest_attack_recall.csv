@@ -1,0 +1,3 @@
+attack,total,detected,missed,recall
+Bot,21661,21644,17,0.9992151793546005
+DDoS attacks-LOIC-HTTP,86305,86302,3,0.9999652395573837

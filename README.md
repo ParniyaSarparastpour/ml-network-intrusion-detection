@@ -371,3 +371,32 @@ The independent logistic regression implementations, numerical verification, con
 Further work includes tree-based machine learning models, explainability, robustness analysis, final test evaluation, and cross-day generalization.
 
 All reported classification results currently describe validation performance.
+
+## Random Forest
+
+A Random Forest classifier was developed using scikit-learn.
+
+The experimental procedure included individual hyperparameter sensitivity analysis, combined configurations, random seed stability experiments, full model training, and model persistence verification.
+
+### Full Validation Results
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 99.9745% |
+| Precision | 99.9574% |
+| Recall | 99.9815% |
+| F1-score | 0.999694 |
+| False positives | 46 |
+| False negatives | 20 |
+
+### Feature Importance
+
+![Random Forest Feature Importance](results/figures/random_forest_feature_importance.png)
+
+### Confusion Matrix
+
+![Random Forest Confusion Matrix](results/figures/random_forest_full_confusion_matrix.png)
+
+Detailed experimental methodology and limitations are documented in [Random Forest Documentation](docs/random_forest.md).
+
+These results describe internal validation performance. Independent cross-day generalization and final test evaluation remain pending.

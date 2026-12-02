@@ -240,3 +240,49 @@ Total workflow duration: 52 seconds.
 The initial workflow reported four Node.js 20 deprecation warnings. These warnings did not affect the successful test results.
 
 The workflow action versions were subsequently updated to support Node.js 24.
+
+
+## Random Forest Implementation and Evaluation
+
+**Contributor:** Parniya Sarparastpour
+
+### Completed Work
+
+- Studied decision trees and Gini impurity.
+- Implemented a synthetic decision tree demonstration.
+- Trained a baseline Random Forest classifier.
+- Investigated five hyperparameters through eighteen individual experimental runs.
+- Evaluated eight combined hyperparameter configurations.
+- Completed twenty random seed stability experiments.
+- Selected the final configuration based on validation performance and stability.
+- Trained the selected model on 1,207,247 development training samples.
+- Evaluated the model on 258,696 validation samples.
+- Measured training time, prediction time, and process memory.
+- Analyzed training-validation performance gaps.
+- Evaluated attack-specific recall and classification thresholds.
+- Generated ROC and precision-recall curves.
+- Analyzed impurity-based feature importance and importance concentration.
+- Serialized the trained model and verified restored predictions.
+- Generated numerical reports and research figures.
+
+### Main Findings
+
+The full Random Forest model achieved a validation accuracy of approximately 99.9745% and an F1-score of 0.999694.
+
+At the default threshold, the model produced 46 false positives and 20 false negatives.
+
+The saved model preserved all validation classification decisions after reloading.
+
+Feature importance was strongly concentrated among a limited number of processed network traffic features.
+
+### Remaining Work
+
+- XGBoost implementation and evaluation.
+- Reference logistic regression comparison.
+- Correlation and feature ablation analysis.
+- SHAP and permutation importance.
+- Robustness and independent cross-day evaluation.
+- Evaluation using additional unseen capture days.
+- Final test evaluation.
+
+The final test partition and external cross-day holdout remain unused.

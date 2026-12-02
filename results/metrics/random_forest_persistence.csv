@@ -1,0 +1,2 @@
+model_size_mib,saving_seconds,loading_seconds,max_probability_difference,different_predictions,restored_accuracy
+0.40970802307128906,1.8396672999951988,0.028031399939209223,2.220446049250313e-16,0,0.999744874292606
