@@ -319,3 +319,18 @@ Independent datasets and the final test partition remain unused.
 XGBoost achieved the highest internal validation F1-score, while the independent Python logistic regression achieved the highest observed prediction throughput among the Python-based implementations.
 
 Independent evaluation remains pending.
+
+## Model Explainability
+
+**Contributor:** Parniya Sarparastpour
+
+- Computed global SHAP explanations for Random Forest and XGBoost.
+- Verified SHAP additivity.
+- Evaluated permutation feature importance.
+- Investigated eight local predictions.
+- Generated waterfall plots for four classification errors.
+- Compared native, SHAP, and permutation importance rankings.
+
+The analysis identified substantial dependencies on packet length statistics and TCP window features.
+
+Feature ablation and independent generalization experiments remain pending.

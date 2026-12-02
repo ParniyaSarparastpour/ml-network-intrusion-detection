@@ -1,0 +1,9 @@
+model,case,validation_index,actual_label,actual_class,predicted_class,attack_probability
+Random Forest,TN,23082,Benign,0,0,0.0
+Random Forest,TP,200271,DDoS attacks-LOIC-HTTP,1,1,0.9999411404157932
+Random Forest,FP,162826,Benign,0,1,0.6773173352856918
+Random Forest,FN,174465,DDoS attacks-LOIC-HTTP,1,0,0.07644523221015793
+XGBoost,TN,111817,Benign,0,0,2.1462992663145997e-05
+XGBoost,TP,222420,DDoS attacks-LOIC-HTTP,1,1,0.9999675750732422
+XGBoost,FP,52221,Benign,0,1,0.6566135883331299
+XGBoost,FN,223304,Bot,1,0,0.3549667298793793
