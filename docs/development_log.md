@@ -1,6 +1,6 @@
 # Project Development Log
 
-## Day 01 — Environment Setup and Repository Initialization
+## Environment Setup and Repository Initialization
 
 ### Objective
 
@@ -244,7 +244,7 @@ The workflow action versions were subsequently updated to support Node.js 24.
 
 ## Random Forest Implementation and Evaluation
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 ### Completed Work
 
@@ -290,7 +290,7 @@ The final test partition and external cross-day holdout remain unused.
 
 ## XGBoost Implementation and Evaluation
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Evaluated eight hyperparameter configurations.
 - Completed six random seed stability experiments.
@@ -307,7 +307,7 @@ Independent datasets and the final test partition remain unused.
 
 ## Comparative Model Evaluation
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Trained and verified the reference logistic regression classifier.
 - Compared five model implementations using identical validation data.
@@ -322,7 +322,7 @@ Independent evaluation remains pending.
 
 ## Model Explainability
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Computed global SHAP explanations for Random Forest and XGBoost.
 - Verified SHAP additivity.
@@ -338,7 +338,7 @@ Feature ablation and independent generalization experiments remain pending.
 
 ## Feature Correlation and Ablation Analysis
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Identified 50 highly correlated feature pairs.
 - Confirmed seven redundant features across the complete training partition.
@@ -353,7 +353,7 @@ Independent evaluation will investigate whether removing these features improves
 
 ## Model Robustness Analysis
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Evaluated eight trained model implementations.
 - Completed 240 controlled perturbation evaluations.
@@ -369,7 +369,7 @@ Independent generalization evaluation remains pending.
 
 ## Final Evaluation and Generalization
 
-**Contributor:** Parniya Sarparastpour
+**Contributor:** Parnia Sarparastpour
 
 - Evaluated eight frozen model implementations on the untouched internal test partition.
 - Completed independent DDoS and Brute Force evaluations.

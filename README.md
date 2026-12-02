@@ -413,7 +413,7 @@ The evaluated models are research prototypes rather than production-ready intrus
 
 ## Contributors
 
-### Parniya Sarparastpour
+### Parnia Sarparastpour
 
 - Dataset acquisition, exploration, and preprocessing.
 - Independent Python Logistic Regression implementation.
