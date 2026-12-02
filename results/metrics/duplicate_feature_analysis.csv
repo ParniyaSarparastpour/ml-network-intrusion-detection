@@ -1,0 +1,8 @@
+feature_1,feature_2,identical_on_full_training
+Total Fwd Packets,Subflow Fwd Packets,True
+Total Backward Packets,Subflow Bwd Packets,True
+Fwd Packets Length Total,Subflow Fwd Bytes,True
+Fwd Packet Length Mean,Avg Fwd Segment Size,True
+Bwd Packet Length Mean,Avg Bwd Segment Size,True
+Fwd PSH Flags,SYN Flag Count,True
+RST Flag Count,ECE Flag Count,True

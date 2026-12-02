@@ -334,3 +334,19 @@ Independent evaluation remains pending.
 The analysis identified substantial dependencies on packet length statistics and TCP window features.
 
 Feature ablation and independent generalization experiments remain pending.
+
+
+## Feature Correlation and Ablation Analysis
+
+**Contributor:** Parniya Sarparastpour
+
+- Identified 50 highly correlated feature pairs.
+- Confirmed seven redundant features across the complete training partition.
+- Completed twelve sample-based feature ablation experiments.
+- Trained three supplementary models on the complete development training partition.
+- Verified persistence of all supplementary models.
+- Developed a ten-feature XGBoost variant retaining near-baseline validation performance.
+
+The experiments confirmed substantial model dependence on initial TCP window features.
+
+Independent evaluation will investigate whether removing these features improves generalization.
