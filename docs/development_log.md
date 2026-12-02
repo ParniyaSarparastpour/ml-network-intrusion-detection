@@ -350,3 +350,19 @@ Feature ablation and independent generalization experiments remain pending.
 The experiments confirmed substantial model dependence on initial TCP window features.
 
 Independent evaluation will investigate whether removing these features improves generalization.
+
+## Model Robustness Analysis
+
+**Contributor:** Parniya Sarparastpour
+
+- Evaluated eight trained model implementations.
+- Completed 240 controlled perturbation evaluations.
+- Investigated Gaussian noise, random feature masking, and relative timing perturbations.
+- Compared robustness across baseline and reduced-feature models.
+- Identified substantial differences between perturbation protocols.
+
+The independent logistic regression implementations demonstrated strong resistance to additive numerical noise and feature masking.
+
+Tree-based classifiers retained strong performance under relative timing perturbations despite their sensitivity to independent additive noise.
+
+Independent generalization evaluation remains pending.
