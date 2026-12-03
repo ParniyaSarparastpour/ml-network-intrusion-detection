@@ -411,7 +411,10 @@ The evaluated models are research prototypes rather than production-ready intrus
 - Open-set recognition and anomaly detection.
 - Real-world network traffic evaluation.
 
-## Contributors
+
+## Contributors and Research Portfolios
+
+This project was collaboratively developed by:
 
 ### Parnia Sarparastpour
 
@@ -421,7 +424,10 @@ The evaluated models are research prototypes rather than production-ready intrus
 - Model comparison and explainability.
 - Robustness and independent generalization analysis.
 
-GitHub: [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
+**Profiles and Documentation:**
+
+- [GitHub Profile](https://github.com/ParniyaSarparastpour)
+- [Research Portfolio](https://drive.google.com/drive/folders/1FtRLVwI-84XurBJV0zcrs2DnmJt6amHr)
 
 ### Amirhossein Goudarzi
 
@@ -431,7 +437,23 @@ GitHub: [ParniyaSarparastpour](https://github.com/ParniyaSarparastpour)
 - Computational performance and memory benchmarking.
 - Model serialization, automated testing, and build configuration.
 
-GitHub: [Amirgz-83](https://github.com/Amirgz-83)
+**Profiles and Documentation:**
+
+- [GitHub Profile](https://github.com/Amirgz-83)
+- [Research Portfolio](https://drive.google.com/drive/folders/1TVQPGc762U7eifwYbsXaxr45KKrOTgXE)
+
+### Academic Research Documentation
+
+Both authors' research portfolios include:
+
+- Individual Research Summary
+- Technical Research Report
+- Experimental Results and Evaluation
+- Academic Research Poster
+
+The Technical Research Report, Experimental Results, and Research Poster are identical across both portfolios and document the collaborative research methodology, technical implementation, experimental findings, and limitations.
+
+The individual Research Summaries highlight each author's specific contributions to the project.
 
 ## License
 
